@@ -107,3 +107,19 @@ pre-commit install
 Workflow: feature branches, Conventional Commits and `--no-ff` merges into `main`. See [CLAUDE.md](CLAUDE.md).
 
 > Disclaimer: this is an educational project, not financial advice.
+
+## Second domain: education study assistant
+The same supervisor design applied to personalized learning (section 2 of the project brief).
+
+```bash
+python -m portfolio_agents.study
+python -m portfolio_agents.study "What are my weak subjects in data/sample_student.json?"
+```
+
+- **Roles:** `student_reader` reads grades, `resource_finder` searches the web with Tavily,
+  `plan_writer` writes `reports/study_plan.md`.
+- **Communication:** shared message state; each worker reports back to `study_supervisor`.
+- **Decisions:** the supervisor picks only the workers the request needs; the average and weak
+  subjects are computed in Python, not guessed by the model.
+- **Benefit of several agents:** each has one job and its own tools, so it is easy to test, debug
+  and extend (for example, adding a quiz agent).

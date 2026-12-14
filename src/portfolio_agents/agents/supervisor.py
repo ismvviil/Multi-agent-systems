@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, create_model
 
 from portfolio_agents.agents import load_prompt
 from portfolio_agents.state import TeamState
@@ -26,9 +26,19 @@ class Route(BaseModel):
     reason: str = Field(description="One-sentence justification of the decision.")
 
 
-def make_supervisor(llm: BaseChatModel, max_steps: int = 12):
-    router = llm.with_structured_output(Route)
-    system = SystemMessage(content=load_prompt("supervisor"))
+def make_route(workers: tuple[str, ...]) -> type[Route]:
+    """A `Route` whose choices are another team's workers."""
+    return create_model("TeamRoute", __base__=Route, next=(Literal[(*workers, FINISH)], ...))
+
+
+def make_supervisor(
+    llm: BaseChatModel,
+    max_steps: int = 12,
+    prompt_name: str = "supervisor",
+    route: type[Route] = Route,
+):
+    router = llm.with_structured_output(route)
+    system = SystemMessage(content=load_prompt(prompt_name))
 
     def team_supervisor(state: TeamState) -> dict[str, Any]:
         steps = state.get("steps", 0) + 1

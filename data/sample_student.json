@@ -1,0 +1,12 @@
+{
+  "name": "Sample Student",
+  "goal": "Pass the semester exams with a good average",
+  "weekly_hours": 12,
+  "grades": {
+    "Artificial Intelligence": 14,
+    "Linear Algebra": 9,
+    "Probability and Statistics": 10.5,
+    "Databases": 15,
+    "English": 13
+  }
+}
