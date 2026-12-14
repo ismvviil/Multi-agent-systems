@@ -1,0 +1,42 @@
+"""team_supervisor: an LLM router that picks the next worker (or FINISH)."""
+
+from __future__ import annotations
+
+import logging
+from typing import Any, Literal
+
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import SystemMessage
+from pydantic import BaseModel, Field
+
+from portfolio_agents.agents import load_prompt
+from portfolio_agents.state import TeamState
+
+logger = logging.getLogger(__name__)
+
+FINISH = "FINISH"
+
+
+class Route(BaseModel):
+    """Routing decision of the supervisor."""
+
+    next: Literal["read_portfolio_agent", "search_agent", "doc_writer_agent", "FINISH"] = Field(
+        description="The worker to act next, or FINISH when the request is satisfied."
+    )
+    reason: str = Field(description="One-sentence justification of the decision.")
+
+
+def make_supervisor(llm: BaseChatModel, max_steps: int = 12):
+    router = llm.with_structured_output(Route)
+    system = SystemMessage(content=load_prompt("supervisor"))
+
+    def team_supervisor(state: TeamState) -> dict[str, Any]:
+        steps = state.get("steps", 0) + 1
+        if steps > max_steps:
+            logger.warning("Max supervisor steps (%d) reached, finishing.", max_steps)
+            return {"next": FINISH, "steps": steps}
+        decision: Route = router.invoke([system, *state["messages"]])
+        logger.info("supervisor -> %s (%s)", decision.next, decision.reason)
+        return {"next": decision.next, "steps": steps}
+
+    return team_supervisor
