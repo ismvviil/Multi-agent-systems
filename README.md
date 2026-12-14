@@ -1,4 +1,4 @@
-﻿# Multi-Agent Portfolio Analyst
+# Multi-Agent Portfolio Analyst
 
 A **LangGraph** multi-agent system that reads an investment portfolio, researches the market, and
 automatically writes a structured investment report. It was built for Mini Project 3, *Implementing
@@ -88,7 +88,7 @@ portfolio-agents "What is the latest news on the semiconductor sector?"
 # Export the graph diagram
 portfolio-agents --graph docs/graph.md
 ```
-Reports are saved to `reports/`.
+Reports are saved to `reports/`. See an example in [docs/sample_report.md](docs/sample_report.md).
 
 ### Portfolio format
 ```json
