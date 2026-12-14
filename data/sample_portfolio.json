@@ -1,0 +1,58 @@
+[
+  {
+    "symbol": "AAPL",
+    "sector": "Technology",
+    "quantity": 40,
+    "purchase_price": 165.12,
+    "total_invested": 6604.80,
+    "purchase_date": "2022-03-12"
+  },
+  {
+    "symbol": "MSFT",
+    "sector": "Technology",
+    "quantity": 20,
+    "purchase_price": 280.45,
+    "total_invested": 5609.00,
+    "purchase_date": "2022-06-01"
+  },
+  {
+    "symbol": "NVDA",
+    "sector": "Technology",
+    "quantity": 30,
+    "purchase_price": 45.30,
+    "total_invested": 1359.00,
+    "purchase_date": "2023-01-20"
+  },
+  {
+    "symbol": "JPM",
+    "sector": "Financials",
+    "quantity": 25,
+    "purchase_price": 135.80,
+    "total_invested": 3395.00,
+    "purchase_date": "2022-09-15"
+  },
+  {
+    "symbol": "JNJ",
+    "sector": "Healthcare",
+    "quantity": 20,
+    "purchase_price": 170.25,
+    "total_invested": 3405.00,
+    "purchase_date": "2022-11-03"
+  },
+  {
+    "symbol": "XOM",
+    "sector": "Energy",
+    "quantity": 30,
+    "purchase_price": 88.40,
+    "total_invested": 2652.00,
+    "purchase_date": "2022-04-22"
+  },
+  {
+    "symbol": "TSLA",
+    "sector": "Consumer Discretionary",
+    "quantity": 10,
+    "purchase_price": 250.60,
+    "total_invested": 2506.00,
+    "purchase_date": "2023-05-10"
+  }
+]
