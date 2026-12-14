@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
-    for noisy in ("httpx", "httpcore", "urllib3", "yfinance", "google_genai"):
+    for noisy in ("httpx", "httpx2", "httpcore", "urllib3", "yfinance", "google_genai"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
     from portfolio_agents.graph import build_graph

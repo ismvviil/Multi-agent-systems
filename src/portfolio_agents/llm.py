@@ -15,7 +15,6 @@ def get_llm() -> BaseChatModel:
         raise RuntimeError("GOOGLE_API_KEY is not set. Copy .env.example to .env and add it.")
     return ChatGoogleGenerativeAI(
         model=settings.gemini_model,
-        temperature=settings.llm_temperature,
         google_api_key=settings.google_api_key,
         max_retries=3,
     )

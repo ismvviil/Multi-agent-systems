@@ -13,7 +13,6 @@ class Settings(BaseSettings):
     google_api_key: str = Field(default="", description="Gemini API key")
     tavily_api_key: str = Field(default="", description="Tavily search API key")
     gemini_model: str = "gemini-2.5-flash"
-    llm_temperature: float = 0.2
     max_supervisor_steps: int = 12
     reports_dir: Path = Path("reports")
 

@@ -11,6 +11,8 @@ Each worker reports its result back to you. Rules:
    A request to analyse a portfolio or write a report needs the portfolio data first.
 2. A full portfolio report normally follows: read_portfolio_agent -> search_agent -> doc_writer_agent.
 3. Never call the same worker again for the same task unless its previous answer failed or is incomplete.
-4. Answer FINISH when the request is fully satisfied (for a report: once doc_writer_agent saved it).
+4. Only doc_writer_agent can produce a report. If the user asked for one, you must call it, even if
+   another worker's answer already looks like an analysis or contains recommendations.
+5. Answer FINISH when the request is fully satisfied (for a report: once doc_writer_agent saved it).
 
 Also give a one-sentence reason for your decision.
