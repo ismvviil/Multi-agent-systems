@@ -16,5 +16,5 @@ def get_llm() -> BaseChatModel:
     return ChatGoogleGenerativeAI(
         model=settings.gemini_model,
         google_api_key=settings.google_api_key,
-        max_retries=3,
+        max_retries=6,
     )

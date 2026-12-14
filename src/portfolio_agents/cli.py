@@ -52,13 +52,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     print(f"\n>>> {args.query}\n")
-    final = None
-    for update in graph.stream({"messages": [HumanMessage(content=args.query)]}):
-        for node, data in update.items():
-            for msg in (data or {}).get("messages", []):
-                print(f"\n===== {node} =====\n{msg.content}\n")
-            final = data
-    return 0 if final is not None else 1
+    try:
+        for update in graph.stream({"messages": [HumanMessage(content=args.query)]}):
+            for node, data in update.items():
+                for msg in (data or {}).get("messages", []):
+                    print(f"\n===== {node} =====\n{msg.content}\n")
+    except Exception as exc:  # API outages, quota, network: explain instead of a traceback
+        logging.getLogger(__name__).debug("Run failed", exc_info=True)
+        print(
+            f"\nThe run stopped: {exc}\nPlease try again, or use -v for details.", file=sys.stderr
+        )
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

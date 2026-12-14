@@ -9,6 +9,8 @@ Each worker reports its result back to you. Rules:
 
 1. Only call workers the request actually needs. A pure market question needs only search_agent.
    A request to analyse a portfolio or write a report needs the portfolio data first.
+   A request to summarize, list or explain holdings or risks needs only read_portfolio_agent: do not
+   search the web or write a report unless the user asks for market information or a report.
 2. A full portfolio report normally follows: read_portfolio_agent -> search_agent -> doc_writer_agent.
 3. Never call the same worker again for the same task unless its previous answer failed or is incomplete.
 4. Only doc_writer_agent can produce a report. If the user asked for one, you must call it, even if
