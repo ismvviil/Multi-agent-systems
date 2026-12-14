@@ -7,6 +7,7 @@ message tagged with its name. This keeps the shared state small and makes the ha
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
+from datetime import date
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
@@ -32,7 +33,8 @@ def _content_text(content: Any) -> str:
 def make_worker(
     name: str, llm: BaseChatModel, tools: Sequence[BaseTool], prompt: str
 ) -> WorkerNode:
-    agent = create_react_agent(llm, list(tools), prompt=prompt, name=name)
+    dated_prompt = f"{prompt}\nToday's date is {date.today():%B %d, %Y}."
+    agent = create_react_agent(llm, list(tools), prompt=dated_prompt, name=name)
 
     def node(state: TeamState) -> dict[str, Any]:
         result = agent.invoke({"messages": state["messages"]})

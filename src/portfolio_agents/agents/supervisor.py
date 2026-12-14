@@ -6,7 +6,7 @@ import logging
 from typing import Any, Literal
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from portfolio_agents.agents import load_prompt
@@ -35,7 +35,11 @@ def make_supervisor(llm: BaseChatModel, max_steps: int = 12):
         if steps > max_steps:
             logger.warning("Max supervisor steps (%d) reached, finishing.", max_steps)
             return {"next": FINISH, "steps": steps}
-        decision: Route = router.invoke([system, *state["messages"]])
+        ran = [m.name for m in state["messages"] if m.name]
+        status = HumanMessage(
+            content=f"Workers that have run so far: {', '.join(ran) or 'none'}. Who acts next?"
+        )
+        decision: Route = router.invoke([system, *state["messages"], status])
         logger.info("supervisor -> %s (%s)", decision.next, decision.reason)
         return {"next": decision.next, "steps": steps}
 

@@ -74,3 +74,20 @@ def test_report_tool_validates_sections(tmp_path, monkeypatch):
     msg = write_report.invoke({"content": body, "file_name": "my report.md"})
     assert (tmp_path / "my_report.md").read_text() == body
     assert "Report saved" in msg
+
+
+def test_supervisor_is_told_which_workers_already_ran():
+    seen = []
+
+    class Router:
+        def invoke(self, messages):
+            seen.extend(messages)
+            return Route(next=FINISH, reason="scripted")
+
+    class LLM:
+        def with_structured_output(self, _schema):
+            return Router()
+
+    history = [HumanMessage(content="found news", name="search_agent")]
+    make_supervisor(LLM())({"messages": history})
+    assert "run so far: search_agent" in seen[-1].content
