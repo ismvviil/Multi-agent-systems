@@ -1,0 +1,99 @@
+{
+  "model": "gemini-2.5-flash",
+  "correct": 8,
+  "completed": 8,
+  "total": 8,
+  "llm_calls_last_run": 16,
+  "cases": [
+    {
+      "query": "Write a full investment report for data/sample_portfolio.json",
+      "expected": [
+        "read_portfolio_agent",
+        "search_agent",
+        "doc_writer_agent"
+      ],
+      "actual": [
+        "read_portfolio_agent",
+        "search_agent",
+        "doc_writer_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "Summarize the holdings and risks in data/sample_portfolio.json",
+      "expected": [
+        "read_portfolio_agent"
+      ],
+      "actual": [
+        "read_portfolio_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "What is the latest news on the semiconductor sector?",
+      "expected": [
+        "search_agent"
+      ],
+      "actual": [
+        "search_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "What is my total return for data/sample_portfolio.json?",
+      "expected": [
+        "read_portfolio_agent"
+      ],
+      "actual": [
+        "read_portfolio_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "What is the market outlook for energy stocks?",
+      "expected": [
+        "search_agent"
+      ],
+      "actual": [
+        "search_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "Which sector has the biggest weight in data/sample_portfolio.json?",
+      "expected": [
+        "read_portfolio_agent"
+      ],
+      "actual": [
+        "read_portfolio_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "Analyze data/sample_portfolio.json and find recent news on its biggest holding. No report.",
+      "expected": [
+        "read_portfolio_agent",
+        "search_agent"
+      ],
+      "actual": [
+        "read_portfolio_agent",
+        "search_agent"
+      ],
+      "correct": true
+    },
+    {
+      "query": "Read data/sample_portfolio.json and write an investment report about it",
+      "expected": [
+        "read_portfolio_agent",
+        "search_agent",
+        "doc_writer_agent"
+      ],
+      "actual": [
+        "read_portfolio_agent",
+        "search_agent",
+        "doc_writer_agent"
+      ],
+      "correct": true
+    }
+  ]
+}

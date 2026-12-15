@@ -24,3 +24,6 @@ reports/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Video work (local only)
+video/

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "story-choreography",
+  "title": "How the agent team works",
+  "caption": "One supervisor, three specialist agents.",
+  "loop": true,
+  "views": [
+    {
+      "id": "main",
+      "type": "architecture",
+      "input": "architecture.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "You ask",
+      "body": "The request goes from the command line to the team.",
+      "trace": {
+        "edges": [
+          "ask",
+          "start"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "The supervisor decides",
+      "body": "Gemini chooses which agent works next.",
+      "trace": {
+        "edges": [
+          "decide"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Read the portfolio",
+      "body": "The supervisor calls the portfolio agent.",
+      "trace": {
+        "edges": [
+          "to-reader"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Compute the figures",
+      "body": "Python reads the file and gets live prices.",
+      "trace": {
+        "edges": [
+          "use-analyze",
+          "read-json",
+          "prices"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Research the market",
+      "body": "The supervisor calls the search agent.",
+      "trace": {
+        "edges": [
+          "to-search"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Search the web",
+      "body": "Tavily returns news with source links.",
+      "trace": {
+        "edges": [
+          "use-tavily"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Write the report",
+      "body": "The supervisor calls the writer agent.",
+      "trace": {
+        "edges": [
+          "to-writer"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Save it",
+      "body": "The tool checks the sections, then saves.",
+      "trace": {
+        "edges": [
+          "use-save",
+          "write-file"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    }
+  ]
+}

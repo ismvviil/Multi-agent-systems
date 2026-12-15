@@ -8,6 +8,15 @@ The LLM is **Google Gemini**, web research uses **Tavily**, and live prices come
 
 ## Architecture
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
+  <img alt="Animated architecture: command line, team supervisor, three worker agents, their tools and Google Gemini" src="docs/diagrams/architecture-light.svg" width="100%">
+</picture>
+
+Animated with Archify from the code; sources are in [docs/diagrams/source](docs/diagrams/source).
+
+Same structure as text:
+
 ```mermaid
 flowchart TD
     U([User query]) --> S{team_supervisor}
@@ -29,6 +38,30 @@ flowchart TD
 | `read_portfolio_agent` | Loads the portfolio JSON and computes value, returns, weights, sector allocation and concentration risks | `analyze_portfolio`, `read_portfolio` |
 | `search_agent` | Researches the market landscape, sectors and holdings, with cited sources | `TavilySearch` |
 | `doc_writer_agent` | Writes and saves the report with the required outline | `write_report` |
+
+## One request, step by step
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/sequence-dark.svg">
+  <img alt="Animated sequence of a full report request: supervisor, reader, searcher, writer" src="docs/diagrams/sequence-light.svg" width="100%">
+</picture>
+
+```mermaid
+sequenceDiagram
+    actor U as You
+    participant S as team_supervisor
+    participant R as read_portfolio_agent
+    participant W as search_agent
+    participant D as doc_writer_agent
+    U->>S: request a full report
+    S->>R: next
+    R-->>S: figures (live prices from Yahoo Finance)
+    S->>W: next
+    W-->>S: findings with sources (Tavily)
+    S->>D: next
+    D-->>S: summary (report saved to reports/)
+    S-->>U: FINISH
+```
 
 ### How the agents communicate and decide
 - **Shared state** (`TeamState`): the message history plus a `next` routing field and a step counter.
@@ -97,6 +130,13 @@ Reports are saved to `reports/`. See an example in [docs/sample_report.md](docs/
    "purchase_price": 1202.57, "total_invested": 15633.41, "purchase_date": "2022-03-12"}
 ]
 ```
+
+## Evaluation
+
+- **Routing:** the supervisor chose the right agents in 8 of 8 test requests (small test, run once).
+- **Reports:** 4 generated reports had all 7 sections, and their returns, weights and totals matched a recalculation.
+
+Method and limits: [docs/evaluation.md](docs/evaluation.md).
 
 ## Development
 ```bash

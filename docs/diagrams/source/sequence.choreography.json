@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "kind": "story-choreography",
+  "title": "One request, step by step",
+  "caption": "Each agent reports back to the supervisor.",
+  "loop": true,
+  "views": [
+    {
+      "id": "main",
+      "type": "sequence",
+      "input": "sequence.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "The request",
+      "body": "You ask for a full report.",
+      "trace": {
+        "edges": [
+          "m1"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Supervisor picks the reader",
+      "body": "Portfolio data is needed first.",
+      "trace": {
+        "edges": [
+          "m2"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Live prices",
+      "body": "The reader gets the latest prices.",
+      "trace": {
+        "edges": [
+          "m3",
+          "m4"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Back to the supervisor",
+      "body": "The reader sends the figures.",
+      "trace": {
+        "edges": [
+          "m5"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Market research",
+      "body": "The searcher asks Tavily.",
+      "trace": {
+        "edges": [
+          "m6",
+          "m7",
+          "m8"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Findings",
+      "body": "The searcher reports back.",
+      "trace": {
+        "edges": [
+          "m9"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Writing",
+      "body": "The writer saves the report.",
+      "trace": {
+        "edges": [
+          "m10",
+          "m11",
+          "m12"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    },
+    {
+      "view": "main",
+      "duration": 2.5,
+      "title": "Finish",
+      "body": "The supervisor sees the report is saved and stops.",
+      "trace": {
+        "edges": [
+          "m13",
+          "m14"
+        ],
+        "action": "trace",
+        "travel": 0.5
+      }
+    }
+  ]
+}
