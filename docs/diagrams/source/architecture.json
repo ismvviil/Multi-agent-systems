@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Multi-Agent Portfolio Analyst",
+    "output": ".archify/architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "You",
+      "sublabel": "type a request",
+      "pos": [
+        40,
+        320
+      ],
+      "size": [
+        120,
+        64
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "frontend",
+      "label": "Command line",
+      "sublabel": "cli.py",
+      "pos": [
+        230,
+        320
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "sup",
+      "type": "backend",
+      "label": "team_supervisor",
+      "sublabel": "picks the next agent",
+      "pos": [
+        450,
+        320
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "Google Gemini",
+      "sublabel": "LLM of all 4 agents",
+      "pos": [
+        236,
+        120
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "reader",
+      "type": "backend",
+      "label": "read_portfolio_agent",
+      "sublabel": "portfolio figures",
+      "pos": [
+        700,
+        120
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "search_agent",
+      "sublabel": "market research",
+      "pos": [
+        700,
+        320
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "doc_writer_agent",
+      "sublabel": "writes the report",
+      "pos": [
+        700,
+        520
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "analyze",
+      "type": "backend",
+      "label": "analyze_portfolio",
+      "sublabel": "Python math",
+      "pos": [
+        980,
+        120
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "tavily",
+      "type": "external",
+      "label": "Tavily",
+      "sublabel": "web search",
+      "pos": [
+        980,
+        320
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "save",
+      "type": "backend",
+      "label": "write_report",
+      "sublabel": "checks 7 sections",
+      "pos": [
+        980,
+        520
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "json",
+      "type": "database",
+      "label": "Portfolio JSON",
+      "sublabel": "your holdings",
+      "pos": [
+        1230,
+        40
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "yahoo",
+      "type": "external",
+      "label": "Yahoo Finance",
+      "sublabel": "latest prices",
+      "pos": [
+        1230,
+        200
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "report",
+      "type": "database",
+      "label": "reports/",
+      "sublabel": "Markdown report",
+      "pos": [
+        1230,
+        520
+      ],
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "LangGraph StateGraph (shared state)",
+      "wraps": [
+        "sup",
+        "reader",
+        "search",
+        "writer"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ask",
+      "from": "user",
+      "to": "cli",
+      "label": "request"
+    },
+    {
+      "id": "start",
+      "from": "cli",
+      "to": "sup",
+      "label": "start",
+      "variant": "emphasis"
+    },
+    {
+      "id": "decide",
+      "from": "sup",
+      "to": "llm",
+      "label": "decide",
+      "variant": "dashed"
+    },
+    {
+      "id": "to-reader",
+      "from": "sup",
+      "to": "reader",
+      "label": "next"
+    },
+    {
+      "id": "to-search",
+      "from": "sup",
+      "to": "search",
+      "label": "next"
+    },
+    {
+      "id": "to-writer",
+      "from": "sup",
+      "to": "writer",
+      "label": "next"
+    },
+    {
+      "id": "use-analyze",
+      "from": "reader",
+      "to": "analyze",
+      "label": "tool"
+    },
+    {
+      "id": "use-tavily",
+      "from": "search",
+      "to": "tavily",
+      "label": "tool"
+    },
+    {
+      "id": "use-save",
+      "from": "writer",
+      "to": "save",
+      "label": "tool"
+    },
+    {
+      "id": "read-json",
+      "from": "analyze",
+      "to": "json",
+      "label": "read"
+    },
+    {
+      "id": "prices",
+      "from": "analyze",
+      "to": "yahoo",
+      "label": "prices"
+    },
+    {
+      "id": "write-file",
+      "from": "save",
+      "to": "report",
+      "label": "save"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Communication",
+      "items": [
+        "All agents share one message state",
+        "Every agent reports back to the supervisor"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Decisions",
+      "items": [
+        "The supervisor answers with next + reason",
+        "FINISH ends the run, 12 steps at most"
+      ]
+    }
+  ]
+}

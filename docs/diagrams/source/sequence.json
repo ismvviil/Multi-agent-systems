@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One request: a full report",
+    "output": ".archify/sequence.html",
+    "viewBox": [
+      1080,
+      690
+    ],
+    "column_fit": "spread",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "You",
+      "sublabel": "command line"
+    },
+    {
+      "id": "sup",
+      "type": "backend",
+      "label": "Supervisor",
+      "sublabel": "team_supervisor"
+    },
+    {
+      "id": "reader",
+      "type": "backend",
+      "label": "Reader",
+      "sublabel": "portfolio agent"
+    },
+    {
+      "id": "yahoo",
+      "type": "external",
+      "label": "Yahoo",
+      "sublabel": "prices"
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Searcher",
+      "sublabel": "search_agent"
+    },
+    {
+      "id": "tavily",
+      "type": "external",
+      "label": "Tavily",
+      "sublabel": "web search"
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "Writer",
+      "sublabel": "doc_writer"
+    },
+    {
+      "id": "disk",
+      "type": "database",
+      "label": "reports/",
+      "sublabel": "Markdown"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "user",
+      "to": "sup",
+      "label": "request",
+      "variant": "emphasis",
+      "y": 180
+    },
+    {
+      "id": "m2",
+      "from": "sup",
+      "to": "reader",
+      "label": "next: reader",
+      "variant": "emphasis",
+      "y": 210
+    },
+    {
+      "id": "m3",
+      "from": "reader",
+      "to": "yahoo",
+      "label": "get prices",
+      "variant": "default",
+      "y": 240
+    },
+    {
+      "id": "m4",
+      "from": "yahoo",
+      "to": "reader",
+      "label": "prices",
+      "variant": "return",
+      "y": 270
+    },
+    {
+      "id": "m5",
+      "from": "reader",
+      "to": "sup",
+      "label": "figures",
+      "variant": "return",
+      "y": 300
+    },
+    {
+      "id": "m6",
+      "from": "sup",
+      "to": "search",
+      "label": "next: search",
+      "variant": "emphasis",
+      "y": 330
+    },
+    {
+      "id": "m7",
+      "from": "search",
+      "to": "tavily",
+      "label": "query",
+      "variant": "default",
+      "y": 360
+    },
+    {
+      "id": "m8",
+      "from": "tavily",
+      "to": "search",
+      "label": "sources",
+      "variant": "return",
+      "y": 390
+    },
+    {
+      "id": "m9",
+      "from": "search",
+      "to": "sup",
+      "label": "findings",
+      "variant": "return",
+      "y": 420
+    },
+    {
+      "id": "m10",
+      "from": "sup",
+      "to": "writer",
+      "label": "next: writer",
+      "variant": "emphasis",
+      "y": 450
+    },
+    {
+      "id": "m11",
+      "from": "writer",
+      "to": "disk",
+      "label": "save",
+      "variant": "default",
+      "y": 480
+    },
+    {
+      "id": "m12",
+      "from": "disk",
+      "to": "writer",
+      "label": "file path",
+      "variant": "return",
+      "y": 510
+    },
+    {
+      "id": "m13",
+      "from": "writer",
+      "to": "sup",
+      "label": "summary",
+      "variant": "return",
+      "y": 540
+    },
+    {
+      "id": "m14",
+      "from": "sup",
+      "to": "user",
+      "label": "FINISH",
+      "variant": "emphasis",
+      "y": 570
+    }
+  ]
+}
